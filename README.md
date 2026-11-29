@@ -1,52 +1,51 @@
-# Simple Project Management System
+# Project Management System
 
-A lightweight project and task management system built with PHP (PDO) and MySQL.
+A lightweight project and task tracking web application built with **PHP (PDO)** and **MySQL**, supporting both Table and Kanban Board workflows.
 
-## Features
+![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?style=flat-square&logo=css3&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-- Project CRUD (Create, Read, Update, Delete) with visual `%` task completion progress bars
-- Task management with Table and Kanban Board (`?view=kanban`) views + quick status transitions (`task_status.php`)
-- Task priorities (`Low`, `Medium`, `High`), due dates, and overdue highlighting
-- Search by project name/owner and filter by status
-- CSRF-protected POST actions, PDO prepared statements, XSS output escaping, and mobile card layout
-- Pre-seeded with 3 demo projects and 6 sample tasks in `database.sql`
+## Preview
+
+![Project Management System Preview](docs/preview.png)
+
+## Key Features
+
+- **Project Dashboard & Progress Tracking**: Create, edit, search, filter by status, and view visual `%` task completion progress bars per project.
+- **Table & Kanban Board Views**: Switch between structured table view and a 3-column Kanban board (`Pending`, `In Progress`, `Completed`) with one-click status moves (`task_status.php`).
+- **Task Priorities & Due Dates**: `Low`, `Medium`, and `High` priority badges plus automatic overdue date highlighting.
+- **Security & Mobile UX**: CSRF-protected POST mutations, PDO prepared statements, XSS output escaping, and stacked card tables on mobile (`<= 768px`).
+- **Demo Seed Data**: Pre-seeded with 3 sample projects and 6 tasks in [`database.sql`](database.sql).
 
 ## Tech Stack
 
-- PHP 8+ (PDO)
-- MySQL / MariaDB (`InnoDB`, `utf8mb4`)
-- HTML5, CSS3, JavaScript
+- **Backend**: PHP 8+ (PDO)
+- **Database**: MySQL / MariaDB (`InnoDB`, `utf8mb4`)
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript
 
-## Installation
+## Quick Start
 
-1. Clone the repository into your web server document root (`htdocs` or `www`):
+1. Clone the repository:
    ```bash
-   git clone https://github.com/<username>/project-management-system.git
+   git clone https://github.com/pushpikaodisha/project-management-system.git
    ```
-2. Ensure your MySQL server is running.
-3. Run the installation script at `http://localhost/project-management-system/install.php` or import [`database.sql`](database.sql).
-4. Access the application at `http://localhost/project-management-system/`.
+2. Import [`database.sql`](database.sql) or visit `http://localhost/project-management-system/install.php`.
+3. Configure credentials in `config/db.php` (or set `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` environment variables; see [`config/db.example.php`](config/db.example.php)).
+4. Open `http://localhost/project-management-system/` (or run `php -S localhost:8000`).
 
-## Database Configuration
-
-Default credentials are read from environment variables (`DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`) or fall back in `config/db.php` (see `config/db.example.php`):
-
-```php
-$host = 'localhost';
-$dbname = 'project_management';
-$username = 'root';
-$password = '';
-```
-
-## File Structure
+## Project Structure
 
 ```text
 project-management-system/
 ├── config/
-│   ├── db.php
-│   └── db.example.php
+│   ├── db.example.php
+│   └── db.php
 ├── css/
 │   └── style.css
+├── docs/
+│   └── preview.png
 ├── includes/
 │   ├── footer.php
 │   └── header.php
@@ -65,3 +64,7 @@ project-management-system/
 ├── task_status.php
 └── tasks.php
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
